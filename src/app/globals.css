@@ -1,26 +1,277 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-page: #FAFAF8;
+  --color-bg-cream: #F5F0EB;
+  --color-bg-card: #FFFFFF;
+  --color-bg-section-alt: #F5F0EB;
+  --color-bg-blue-light: #EBF4FD;
+
+  --color-accent-cyan: #45CAFF;
+  --color-accent-gold: #FFB800;
+  --color-accent-pink: #FF1B6B;
+  --color-accent-brown: #D4A843;
+
+  --color-text-primary: #1A1A2E;
+  --color-text-secondary: #374151;
+  --color-text-body: #6B7280;
+  --color-text-muted: #9CA3AF;
+
+  --color-card-border: rgba(0, 0, 0, 0.06);
+  --color-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+  --color-card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+  --radius-pill: 100px;
+  --radius-container: 40px;
+  --radius-card: 24px;
+  --radius-small: 16px;
+  --radius-micro: 8px;
+
+  --font-sans: "Inter", "Noto Sans KR", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===========================
+   Base
+   =========================== */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FAFAF8;
+  color: #374151;
+  font-family: "Inter", "Noto Sans KR", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* Dot grid pattern on page background — flowing wave animation */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  animation: dotDrift 60s linear infinite;
+}
+
+@keyframes dotDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-28px, -28px); }
+}
+
+/* ===========================
+   Section Alt — Beige with diamond pattern
+   =========================== */
+
+.section-alt {
+  background: #F5F0EB;
+  position: relative;
+}
+
+.section-alt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(45deg, rgba(212, 168, 67, 0.25) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(212, 168, 67, 0.25) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(212, 168, 67, 0.25) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(212, 168, 67, 0.25) 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 0 18px, 18px -18px, -18px 0px;
+  animation: diamondDrift 45s linear infinite;
+}
+
+@keyframes diamondDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-36px, -18px); }
+}
+
+/* Extra: subtle radial glow on alt sections */
+.section-alt::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 60%;
+  pointer-events: none;
+  opacity: 0.12;
+  background: radial-gradient(ellipse, rgba(212, 168, 67, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ===========================
+   Gradient Text
+   =========================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #FF1B6B 0%, #45CAFF 50%, #FFB800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan-gold {
+  background: linear-gradient(135deg, #45CAFF, #FFB800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(90deg, #D4A843, #E8C875);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===========================
+   Card
+   =========================== */
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ===========================
+   Gold Divider
+   =========================== */
+
+.gold-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #D4A843, #E8C875);
+  border-radius: 2px;
+  margin: 16px auto;
+}
+
+/* ===========================
+   CTA Button
+   =========================== */
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 32px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, #45CAFF, #FFB800);
+  color: #0A0A0A;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-primary:hover {
+  box-shadow: 0 4px 20px rgba(69, 202, 255, 0.25);
+  transform: scale(1.02);
+}
+
+/* ===========================
+   Marquee
+   =========================== */
+
+.marquee-container {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===========================
+   Selection & Scrollbar
+   =========================== */
+
+::selection {
+  background: rgba(69, 202, 255, 0.2);
+  color: #1A1A2E;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0EB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ===========================
+   Mobile
+   =========================== */
+
+@media (max-width: 768px) {
+  body::before {
+    background-size: 22px 22px;
+    opacity: 0.4;
+  }
+
+  .section-alt::before {
+    background-size: 28px 28px;
+    opacity: 0.08;
+  }
+
+  .section-alt::after {
+    opacity: 0.08;
+  }
 }
