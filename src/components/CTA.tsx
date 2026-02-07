@@ -1,9 +1,222 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, FormEvent } from "react";
 import { FloatingOrbs } from "./FloatingOrbs";
 
+type FormStatus = "idle" | "sending" | "success" | "error";
+
+function ContactModal({ onClose }: { onClose: () => void }) {
+  const [status, setStatus] = useState<FormStatus>("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("sending");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/i6435862@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal */}
+      <motion.div
+        className="relative w-full max-w-[480px] rounded-3xl p-8 md:p-10"
+        style={{
+          background: "#FFFFFF",
+          border: "1px solid rgba(0, 0, 0, 0.06)",
+          boxShadow: "0 24px 64px rgba(0, 0, 0, 0.15)",
+        }}
+        initial={{ scale: 0.9, y: 20 }}
+        animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.9, y: 20 }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      >
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors text-text-body"
+          aria-label="닫기"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        {status === "success" ? (
+          <div className="text-center py-6">
+            <div className="w-16 h-16 rounded-full bg-[#0EA158]/10 flex items-center justify-center mx-auto mb-5">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0EA158" strokeWidth="2">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-text-primary mb-2">
+              문의가 접수되었습니다
+            </h3>
+            <p className="text-sm text-text-body mb-6">
+              빠른 시일 내에 답변 드리겠습니다.
+            </p>
+            <button
+              onClick={onClose}
+              className="px-6 py-2.5 rounded-full text-sm font-semibold text-white"
+              style={{ background: "linear-gradient(135deg, #45CAFF, #FFB800)" }}
+            >
+              확인
+            </button>
+          </div>
+        ) : (
+          <>
+            <h3 className="text-xl font-bold text-text-primary mb-1">
+              무료 상담 신청
+            </h3>
+            <p className="text-sm text-text-body mb-6">
+              아래 내용을 작성해주시면 이메일로 답변 드리겠습니다.
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Formsubmit config */}
+              <input type="hidden" name="_subject" value="[Datawave] 새 상담 문의" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" className="hidden" />
+
+              <div>
+                <label className="block text-sm font-medium text-text-primary mb-1.5">
+                  이름 / 회사명
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="홍길동 / ABC Corp"
+                  className="w-full px-4 py-3 rounded-xl text-sm text-text-primary placeholder:text-text-muted outline-none transition-shadow focus:ring-2 focus:ring-[#45CAFF]/40"
+                  style={{
+                    background: "#F5F0EB",
+                    border: "1px solid rgba(0, 0, 0, 0.06)",
+                  }}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-text-primary mb-1.5">
+                  이메일
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 rounded-xl text-sm text-text-primary placeholder:text-text-muted outline-none transition-shadow focus:ring-2 focus:ring-[#45CAFF]/40"
+                  style={{
+                    background: "#F5F0EB",
+                    border: "1px solid rgba(0, 0, 0, 0.06)",
+                  }}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-text-primary mb-1.5">
+                  관심 서비스
+                </label>
+                <select
+                  name="service"
+                  className="w-full px-4 py-3 rounded-xl text-sm text-text-primary outline-none transition-shadow focus:ring-2 focus:ring-[#45CAFF]/40"
+                  style={{
+                    background: "#F5F0EB",
+                    border: "1px solid rgba(0, 0, 0, 0.06)",
+                  }}
+                >
+                  <option value="ERP 자동화">ERP 자동화</option>
+                  <option value="관계형 지식베이스">관계형 지식베이스</option>
+                  <option value="데이터 분석">데이터 분석 자동화</option>
+                  <option value="AI 에이전트">AI 에이전트 설계</option>
+                  <option value="기타">기타 문의</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-text-primary mb-1.5">
+                  문의 내용
+                </label>
+                <textarea
+                  name="message"
+                  required
+                  rows={4}
+                  placeholder="프로젝트 개요나 궁금한 점을 자유롭게 작성해주세요."
+                  className="w-full px-4 py-3 rounded-xl text-sm text-text-primary placeholder:text-text-muted outline-none transition-shadow resize-none focus:ring-2 focus:ring-[#45CAFF]/40"
+                  style={{
+                    background: "#F5F0EB",
+                    border: "1px solid rgba(0, 0, 0, 0.06)",
+                  }}
+                />
+              </div>
+
+              {status === "error" && (
+                <p className="text-sm text-[#FF1B6B]">
+                  전송에 실패했습니다. 다시 시도해주세요.
+                </p>
+              )}
+
+              <motion.button
+                type="submit"
+                disabled={status === "sending"}
+                className="w-full py-3.5 rounded-full font-bold text-base disabled:opacity-60"
+                style={{
+                  background: "linear-gradient(135deg, #45CAFF, #FFB800)",
+                  color: "#0A0A0A",
+                }}
+                whileHover={status !== "sending" ? { scale: 1.02 } : {}}
+                whileTap={status !== "sending" ? { scale: 0.98 } : {}}
+              >
+                {status === "sending" ? (
+                  <span className="inline-flex items-center gap-2">
+                    <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-25" />
+                      <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="opacity-75" />
+                    </svg>
+                    전송 중...
+                  </span>
+                ) : (
+                  "상담 신청하기"
+                )}
+              </motion.button>
+            </form>
+          </>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function CTA() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <section
       id="cta"
@@ -44,10 +257,10 @@ export default function CTA() {
             귀사에 최적화된 솔루션을 제안드립니다.
           </p>
 
-          {/* CTA — Primary */}
-          <motion.a
-            href="mailto:i6435862@gmail.com?subject=Datawave 무료 상담 문의"
-            className="inline-flex items-center gap-2 px-10 py-4 rounded-full font-bold text-lg"
+          {/* CTA — Primary: opens modal */}
+          <motion.button
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-2 px-10 py-4 rounded-full font-bold text-lg cursor-pointer"
             style={{
               background: "linear-gradient(135deg, #45CAFF, #FFB800)",
               color: "#0A0A0A",
@@ -61,7 +274,7 @@ export default function CTA() {
               <polyline points="22,6 12,13 2,6" />
             </svg>
             무료 상담 신청하기
-          </motion.a>
+          </motion.button>
 
           {/* Secondary buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
@@ -117,6 +330,11 @@ export default function CTA() {
           </p>
         </motion.div>
       </div>
+
+      {/* Contact Modal */}
+      <AnimatePresence>
+        {modalOpen && <ContactModal onClose={() => setModalOpen(false)} />}
+      </AnimatePresence>
     </section>
   );
 }
