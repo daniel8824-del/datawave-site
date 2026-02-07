@@ -70,13 +70,6 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Logo */}
-        <motion.div variants={itemVariants} className="flex justify-center mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#45CAFF] to-[#FFB800] flex items-center justify-center text-[#0a0a0a] font-black text-2xl">
-            DW
-          </div>
-        </motion.div>
-
         {/* Heading */}
         <motion.h1
           variants={itemVariants}
@@ -88,13 +81,13 @@ export default function Hero() {
         {/* Subtitle — mixed EN/KR */}
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl text-[#374151] font-medium mb-4 leading-relaxed"
+          className="text-lg md:text-xl text-text-secondary font-medium mb-4 leading-relaxed"
         >
           AI 자동화로 완성하는 비즈니스 솔루션
         </motion.p>
         <motion.p
           variants={itemVariants}
-          className="text-base text-[#9CA3AF] mb-8"
+          className="text-base text-text-muted mb-8"
         >
           ERP 자동화부터 지식 그래프까지 — 실전 워크플로우
         </motion.p>
@@ -109,7 +102,7 @@ export default function Hero() {
               <span className="text-2xl md:text-3xl font-bold gradient-text-cyan-gold">
                 {stat.value}
               </span>
-              <span className="text-xs text-[#9CA3AF] mt-1 font-medium">{stat.label}</span>
+              <span className="text-xs text-text-muted mt-1 font-medium">{stat.label}</span>
             </div>
           ))}
         </motion.div>
@@ -130,7 +123,7 @@ export default function Hero() {
           </motion.a>
           <motion.a
             href="#projects"
-            className="flex items-center gap-2 text-[#6B7280] hover:text-[#1A1A2E] font-semibold transition-colors text-sm"
+            className="flex items-center gap-2 text-text-body hover:text-text-primary font-semibold transition-colors text-sm"
             whileHover={{ x: 4 }}
           >
             포트폴리오 보기

@@ -25,7 +25,7 @@ function AnimatedCounter({
       ease: [0.25, 0.46, 0.45, 0.94],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });
-    return controls.stop;
+    return () => controls.stop();
   }, [hasAnimated, target, count]);
 
   return (
@@ -106,10 +106,10 @@ export default function Stats() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Proven Results
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             검증된 성과
           </h2>
           <div className="gold-divider" />
@@ -137,8 +137,8 @@ export default function Stats() {
                 </div>
               </div>
               <AnimatedCounter target={stat.target} suffix={stat.suffix} />
-              <div className="text-base font-semibold text-[#1A1A2E] mt-3">{stat.label}</div>
-              <div className="text-xs text-[#9CA3AF] mt-1">{stat.desc}</div>
+              <div className="text-base font-semibold text-text-primary mt-3">{stat.label}</div>
+              <div className="text-xs text-text-muted mt-1">{stat.desc}</div>
             </motion.div>
           ))}
         </div>

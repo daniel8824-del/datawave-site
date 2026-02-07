@@ -15,9 +15,10 @@ const footerLinks = {
     { label: "문의하기", href: "#cta" },
   ],
   리소스: [
-    { label: "홈페이지", href: "https://publish.obsidian.md/datawave", external: true },
-    { label: "GitHub", href: "https://github.com/daniel8824-del/n8n-datawave", external: true },
+    { label: "강의 사이트", href: "https://publish.obsidian.md/datawave", external: true },
     { label: "YouTube", href: "https://www.youtube.com/@datawave-ai", external: true },
+    { label: "Instagram", href: "https://www.instagram.com/", external: true },
+    { label: "GitHub", href: "https://github.com/daniel8824-del/n8n-datawave", external: true },
   ],
 };
 
@@ -46,9 +47,9 @@ export default function Footer() {
                 <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#45CAFF] to-[#FFB800] flex items-center justify-center text-[#0a0a0a] font-bold text-sm">
                   DW
                 </div>
-                <span className="text-[#1A1A2E] font-bold text-lg">Datawave</span>
+                <span className="text-text-primary font-bold text-lg">Datawave</span>
               </div>
-              <p className="text-sm text-[#6B7280] leading-relaxed">
+              <p className="text-sm text-text-body leading-relaxed">
                 AI 자동화로 완성하는
                 <br />
                 비즈니스 솔루션
@@ -59,7 +60,7 @@ export default function Footer() {
                   href="https://github.com/daniel8824-del/n8n-datawave"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#1A1A2E] transition-colors"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-text-body hover:text-text-primary transition-colors"
                   style={{
                     background: "rgba(255, 255, 255, 0.6)",
                     border: "1px solid rgba(0, 0, 0, 0.06)",
@@ -75,7 +76,7 @@ export default function Footer() {
                   href="https://www.youtube.com/@datawave-ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#FF0000] transition-colors"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-text-body hover:text-[#FF0000] transition-colors"
                   style={{
                     background: "rgba(255, 255, 255, 0.6)",
                     border: "1px solid rgba(0, 0, 0, 0.06)",
@@ -88,10 +89,10 @@ export default function Footer() {
                   </svg>
                 </motion.a>
                 <motion.a
-                  href="https://publish.obsidian.md/datawave"
+                  href="https://www.instagram.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#7C3AED] transition-colors"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-text-body hover:text-[#E1306C] transition-colors"
                   style={{
                     background: "rgba(255, 255, 255, 0.6)",
                     border: "1px solid rgba(0, 0, 0, 0.06)",
@@ -100,7 +101,7 @@ export default function Footer() {
                   whileTap={{ scale: 0.9 }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2zm0 2l6 3.4L12 11 6 7.4 12 4z" />
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
                   </svg>
                 </motion.a>
               </div>
@@ -109,7 +110,7 @@ export default function Footer() {
             {/* Links */}
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category}>
-                <h4 className="text-[#1A1A2E] font-semibold text-sm mb-4">
+                <h4 className="text-text-primary font-semibold text-sm mb-4">
                   {category}
                 </h4>
                 <ul className="space-y-3">
@@ -119,7 +120,7 @@ export default function Footer() {
                         href={link.href}
                         target={"external" in link ? "_blank" : undefined}
                         rel={"external" in link ? "noopener noreferrer" : undefined}
-                        className="text-sm text-[#6B7280] hover:text-[#D4A843] transition-colors"
+                        className="text-sm text-text-body hover:text-accent-brown transition-colors"
                       >
                         {link.label}
                       </a>
@@ -132,10 +133,10 @@ export default function Footer() {
 
           {/* Bottom Bar */}
           <div className="border-t border-black/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-[#9CA3AF]">
-              © 2025 Datawave. All rights reserved.
+            <p className="text-sm text-text-muted">
+              © 2026 Datawave. All rights reserved.
             </p>
-            <p className="text-xs text-[#9CA3AF]">
+            <p className="text-xs text-text-muted">
               서울특별시 서대문구 이화여대길 52, 이화 스타트업 오픈 스페이스 1층
             </p>
           </div>

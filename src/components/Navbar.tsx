@@ -52,7 +52,7 @@ export default function Navbar() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#45CAFF] to-[#FFB800] flex items-center justify-center text-[#0a0a0a] font-bold text-xs">
               DW
             </div>
-            <span className="text-[#1A1A2E] font-bold text-base tracking-tight">
+            <span className="text-text-primary font-bold text-base tracking-tight">
               Datawave
             </span>
           </Link>
@@ -63,7 +63,7 @@ export default function Navbar() {
               <motion.a
                 key={link.href}
                 href={link.href}
-                className="text-[#6B7280] text-sm font-medium transition-colors hover:text-[#1A1A2E]"
+                className="text-text-body text-sm font-medium transition-colors hover:text-text-primary"
                 whileHover={{ y: -1 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
               >
@@ -72,21 +72,26 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA — 준비 중 */}
-          <div
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold opacity-50 cursor-not-allowed"
+          {/* CTA */}
+          <motion.a
+            href="#cta"
+            className="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold"
             style={{
               background: "linear-gradient(135deg, #45CAFF, #FFB800)",
               color: "#0A0A0A",
             }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
           >
-            준비 중
-          </div>
+            무료 상담
+          </motion.a>
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-[#1A1A2E] relative z-10"
+            className="md:hidden text-text-primary relative z-10"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "메뉴 닫기" : "메뉴 열기"}
+            aria-expanded={mobileOpen}
           >
             <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
               {mobileOpen ? (
@@ -117,21 +122,23 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[#374151] text-base font-medium py-2"
+              className="text-text-secondary text-base font-medium py-2"
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
             </a>
           ))}
-          <div
-            className="px-5 py-2.5 rounded-full text-sm font-semibold text-center opacity-50 cursor-not-allowed"
+          <a
+            href="#cta"
+            className="px-5 py-2.5 rounded-full text-sm font-semibold text-center"
             style={{
               background: "linear-gradient(135deg, #45CAFF, #FFB800)",
               color: "#0A0A0A",
             }}
+            onClick={() => setMobileOpen(false)}
           >
-            준비 중
-          </div>
+            무료 상담
+          </a>
         </motion.div>
       )}
     </nav>

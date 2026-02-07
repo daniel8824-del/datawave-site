@@ -104,7 +104,7 @@ function FloatParticle({
 export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section" | "cta" | "services" | "stats" | "projects" }) {
   if (variant === "hero") {
     return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Large warm blob top-right */}
         <motion.div
           className="absolute -top-20 -right-40 w-[600px] h-[600px] rounded-full opacity-[0.12]"
@@ -166,7 +166,7 @@ export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section
 
   if (variant === "services") {
     return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Soft cyan glow top-left */}
         <motion.div
           className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-[0.09]"
@@ -199,7 +199,7 @@ export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section
 
   if (variant === "stats") {
     return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Double orbit rings — centered */}
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
@@ -241,7 +241,7 @@ export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section
 
   if (variant === "projects") {
     return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Left orbit cluster */}
         <motion.div
           className="absolute top-1/3 -left-40 w-[400px] h-[400px] rounded-full"
@@ -273,7 +273,7 @@ export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section
 
   if (variant === "cta") {
     return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-[0.1]"
           style={{
@@ -308,7 +308,7 @@ export function FloatingOrbs({ variant = "hero" }: { variant?: "hero" | "section
 
   // section variant — subtle single orb + floating particles
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <motion.div
         className="absolute -top-20 right-0 w-[400px] h-[400px] rounded-full opacity-[0.07]"
         style={{

@@ -64,14 +64,14 @@ export default function Process() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Our Process
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             작업 프로세스
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4 max-w-lg mx-auto">
+          <p className="text-text-body text-base mt-4 max-w-lg mx-auto">
             A systematic 5-step process for optimal solutions
           </p>
         </motion.div>
@@ -117,8 +117,8 @@ export default function Process() {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold text-[#1A1A2E] mb-2">{step.title}</h3>
-                  <p className="text-sm text-[#6B7280] leading-relaxed" style={{ textAlign: "justify" }}>{step.description}</p>
+                  <h3 className="text-xl font-semibold text-text-primary mb-2">{step.title}</h3>
+                  <p className="text-sm text-text-body leading-relaxed" style={{ textAlign: "justify" }}>{step.description}</p>
                 </div>
               </motion.div>
             ))}

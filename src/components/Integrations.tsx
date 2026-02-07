@@ -244,7 +244,7 @@ function LogoItem({ name, color, svg }: { name: string; color: string; svg: Reac
       <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${color}10` }}>
         {svg}
       </div>
-      <span className="text-sm text-[#374151] font-medium whitespace-nowrap">
+      <span className="text-sm text-text-secondary font-medium whitespace-nowrap">
         {name}
       </span>
     </motion.div>
@@ -265,14 +265,14 @@ export default function Integrations() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-4">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-4">
             Tech Stack
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             기술 스택
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4">
+          <p className="text-text-body text-base mt-4">
             Built with cutting-edge AI, automation & data analytics tools
           </p>
         </motion.div>

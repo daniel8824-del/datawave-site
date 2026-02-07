@@ -13,14 +13,14 @@ export default function YouTube() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             YouTube Channel
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             영상 콘텐츠
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4 max-w-lg mx-auto">
+          <p className="text-text-body text-base mt-4 max-w-lg mx-auto">
             AI automation tutorials & workflow guides
           </p>
         </motion.div>
@@ -68,8 +68,8 @@ export default function YouTube() {
               >
                 <div className="w-2.5 h-2.5 rounded-full bg-[#FF0000] shrink-0" />
                 <div>
-                  <div className="text-sm font-semibold text-[#1A1A2E]">{topic.label}</div>
-                  <div className="text-xs text-[#9CA3AF]">{topic.desc}</div>
+                  <div className="text-sm font-semibold text-text-primary">{topic.label}</div>
+                  <div className="text-xs text-text-muted">{topic.desc}</div>
                 </div>
               </div>
             ))}

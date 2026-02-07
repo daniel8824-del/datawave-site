@@ -65,10 +65,10 @@ export default function Benefits() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Why Datawave
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             핵심 경쟁력
           </h2>
           <div className="gold-divider" />
@@ -111,10 +111,10 @@ export default function Benefits() {
 
               {/* Dreelio: 68px gap before content area */}
               <div className="pt-8 border-t border-black/5">
-                <h3 className="text-xl font-semibold text-[#1A1A2E] mb-2">
+                <h3 className="text-xl font-semibold text-text-primary mb-2">
                   {benefit.title}
                 </h3>
-                <p className="text-sm text-[#6B7280] leading-relaxed">
+                <p className="text-sm text-text-body leading-relaxed">
                   {benefit.description}
                 </p>
               </div>

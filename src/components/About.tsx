@@ -70,14 +70,14 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             About
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             기술과 교육의 만남
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4 max-w-xl mx-auto leading-relaxed">
+          <p className="text-text-body text-base mt-4 max-w-xl mx-auto leading-relaxed">
             Where AI engineering meets instructional design
           </p>
         </motion.div>
@@ -109,8 +109,8 @@ export default function About() {
                   {cred.icon}
                 </div>
               </div>
-              <div className="text-sm font-semibold text-[#1A1A2E] mb-1">{cred.label}</div>
-              <div className="text-xs text-[#9CA3AF]">{cred.sub}</div>
+              <div className="text-sm font-semibold text-text-primary mb-1">{cred.label}</div>
+              <div className="text-xs text-text-muted">{cred.sub}</div>
             </motion.div>
           ))}
         </div>

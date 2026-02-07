@@ -80,7 +80,7 @@ function AutoScrollCode() {
     } else {
       controls.stop();
     }
-  }, [controls, isPaused]);
+  }, [controls, isPaused, codeLines.length]);
 
   return (
     <div
@@ -117,14 +117,14 @@ export default function CodeShowcase() {
             viewport={{ once: true }}
             transition={{ type: "spring" as const, stiffness: 150, damping: 25 }}
           >
-            <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
               Under the Hood
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-6 leading-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-6 leading-tight">
               강력한 코드,<br />
               <span className="gradient-text">심플한 워크플로우</span>
             </h2>
-            <p className="text-[#6B7280] text-base leading-relaxed mb-8">
+            <p className="text-text-body text-base leading-relaxed mb-8">
               No-code automation meets AI agents.
               Build pipelines with n8n, LangChain, relational & vector databases.
             </p>
@@ -166,7 +166,7 @@ export default function CodeShowcase() {
                 <div className="w-3 h-3 rounded-full bg-[#FF5F57]" />
                 <div className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
                 <div className="w-3 h-3 rounded-full bg-[#28C840]" />
-                <span className="ml-3 text-xs text-[#6B7280] font-mono">pipeline.ts</span>
+                <span className="ml-3 text-xs text-text-body font-mono">pipeline.ts</span>
               </div>
 
               <AutoScrollCode />

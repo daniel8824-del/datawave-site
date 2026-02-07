@@ -49,7 +49,7 @@ export function WaveDivider({
   };
 
   return (
-    <div className={`relative z-10 -mt-px -mb-px ${className}`} aria-hidden>
+    <div className={`relative z-10 -mt-px -mb-px ${className}`} aria-hidden="true">
       {waves[variant]}
     </div>
   );

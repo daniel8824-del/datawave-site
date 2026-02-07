@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Datawave — AI 자동화로 완성하는 비즈니스 솔루션";
+export const alt = "Datawave — AI 자동화 솔루션";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

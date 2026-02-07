@@ -83,14 +83,14 @@ export default function Services() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Core Services
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             핵심 서비스
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4 max-w-lg mx-auto">
+          <p className="text-text-body text-base mt-4 max-w-lg mx-auto">
             Maximize efficiency with No-Code & AI technology
           </p>
         </motion.div>
@@ -125,10 +125,10 @@ export default function Services() {
                 {service.icon}
               </div>
 
-              <h3 className="text-lg font-semibold text-[#1A1A2E] mb-3">
+              <h3 className="text-lg font-semibold text-text-primary mb-3">
                 {service.title}
               </h3>
-              <p className="text-sm text-[#6B7280] leading-relaxed mb-6 flex-1" style={{ textAlign: "justify" }}>
+              <p className="text-sm text-text-body leading-relaxed mb-6 flex-1" style={{ textAlign: "justify" }}>
                 {service.description}
               </p>
               <div className="flex flex-wrap gap-2">

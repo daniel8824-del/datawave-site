@@ -5,8 +5,6 @@
   --color-bg-cream: #F5F0EB;
   --color-bg-card: #FFFFFF;
   --color-bg-section-alt: #F5F0EB;
-  --color-bg-blue-light: #EBF4FD;
-
   --color-accent-cyan: #45CAFF;
   --color-accent-gold: #FFB800;
   --color-accent-pink: #FF1B6B;
@@ -39,10 +37,44 @@ html {
 }
 
 body {
-  background: #FAFAF8;
-  color: #374151;
-  font-family: "Inter", "Noto Sans KR", system-ui, sans-serif;
+  background: var(--color-bg-page);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+/* Skip to content link — accessibility */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 24px;
+  background: var(--color-text-primary);
+  color: white;
+  border-radius: var(--radius-micro);
+  font-weight: 600;
+  font-size: 14px;
+  transition: top 0.2s;
+}
+.skip-to-content:focus {
+  top: 16px;
+}
+
+/* Focus styles — accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion — accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Grain texture overlay */
@@ -86,7 +118,7 @@ body::before {
    =========================== */
 
 .section-alt {
-  background: #F5F0EB;
+  background: var(--color-bg-section-alt);
   position: relative;
 }
 
@@ -244,7 +276,7 @@ body::before {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F0EB;
+  background: var(--color-bg-section-alt);
 }
 
 ::-webkit-scrollbar-thumb {

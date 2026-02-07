@@ -141,14 +141,14 @@ export default function Testimonial() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Testimonials
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             고객 후기
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4">
+          <p className="text-text-body text-base mt-4">
             Real feedback from our automation clients
           </p>
         </motion.div>
@@ -183,7 +183,7 @@ export default function Testimonial() {
                 >
                   <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C9.591 11.68 11 13.23 11 15.09c0 1.927-1.517 3.49-3.39 3.49-1.004 0-1.96-.432-2.627-1.13L4.583 17.321zM14.583 17.321C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C19.591 11.68 21 13.23 21 15.09c0 1.927-1.517 3.49-3.39 3.49-1.004 0-1.96-.432-2.627-1.13L14.583 17.321z" />
                 </svg>
-                <p className="text-[#374151] text-sm leading-relaxed" style={{ textAlign: "justify" }}>
+                <p className="text-text-secondary text-sm leading-relaxed" style={{ textAlign: "justify" }}>
                   {t.quote}
                 </p>
               </div>
@@ -194,8 +194,8 @@ export default function Testimonial() {
                   {t.avatar}
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-[#1A1A2E]">{t.name}</div>
-                  <div className="text-xs text-[#9CA3AF]">
+                  <div className="text-sm font-semibold text-text-primary">{t.name}</div>
+                  <div className="text-xs text-text-muted">
                     {t.role} · {t.company}
                   </div>
                 </div>

@@ -98,14 +98,14 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ type: "spring" as const, stiffness: 200, damping: 25 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#FF1B6B] mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-pink mb-5">
             Portfolio
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A2E] mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary mb-4">
             라이브 프로젝트
           </h2>
           <div className="gold-divider" />
-          <p className="text-[#6B7280] text-base mt-4 max-w-lg mx-auto">
+          <p className="text-text-body text-base mt-4 max-w-lg mx-auto">
             Battle-tested AI automation solutions in production
           </p>
         </motion.div>
@@ -160,16 +160,16 @@ export default function Projects() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#45CAFF] opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#45CAFF]" />
                   </span>
-                  <span className="text-[10px] text-[#1A1A2E] font-bold uppercase tracking-wider bg-white/80 px-1.5 py-0.5 rounded-full">Live</span>
+                  <span className="text-[10px] text-text-primary font-bold uppercase tracking-wider bg-white/80 px-1.5 py-0.5 rounded-full">Live</span>
                 </div>
               </div>
 
               {/* Content — Dreelio: padding 32px */}
               <div className="p-6">
-                <h3 className="text-base font-semibold text-[#1A1A2E] mb-1 group-hover:text-[#45CAFF] transition-colors">
+                <h3 className="text-base font-semibold text-text-primary mb-1 group-hover:text-accent-cyan transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-sm text-[#6B7280] leading-relaxed">
+                <p className="text-sm text-text-body leading-relaxed">
                   {project.description}
                 </p>
               </div>
